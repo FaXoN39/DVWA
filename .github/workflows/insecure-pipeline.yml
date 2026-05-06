@@ -1,0 +1,24 @@
+name: LAB 1 - Pipeline Insegura
+
+on: [push]
+
+jobs:
+  build-insecure:
+    # REQUISITO: Se ejecuta como root (comportamiento por defecto)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout del codigo
+        uses: actions/checkout@v3
+
+      - name: Login con Secretos en Texto Plano
+        run: |
+          # REQUISITO: Almacene secretos en texto plano
+          docker login -u "admin_usuario" -p "PasswordVulnerable123!" 
+
+      - name: Build de Imagen Insegura
+        run: |
+          # REQUISITO: Construya la imagen Docker de DVWA
+          # REQUISITO: Utilice imágenes no pinneadas (usando :latest)
+          # REQUISITO: No realice ningún análisis de seguridad
+          docker build -t dvwa-app:latest .
